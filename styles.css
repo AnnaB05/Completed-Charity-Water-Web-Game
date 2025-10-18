@@ -1,0 +1,142 @@
+
+:root {
+	--cw-yellow: #FFC907;
+	--cw-blue: #2E9DF7;
+	--cw-black: #222;
+	--cw-gray: #f4f4f4;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background: var(--cw-gray);
+	margin: 0;
+	padding: 0;
+	color: var(--cw-black);
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+header {
+	width: 100%;
+	background: var(--cw-yellow);
+	color: var(--cw-black);
+	text-align: center;
+	padding: 1.5em 0 1em 0;
+	position: relative;
+}
+
+/* Logo spot */
+#logo {
+  width: 160px;
+  height: 60px;
+  background: url('img/cw_logo_horizontal.png') center/contain no-repeat;
+  margin: 0 auto 0.5em auto;
+  display: block;
+}
+
+h1 {
+	margin: 0.2em 0 0.2em 0;
+	font-size: 2em;
+}
+
+#welcome {
+	font-size: 1.1em;
+	margin-bottom: 0.5em;
+}
+
+#stats {
+	display: flex;
+	gap: 2em;
+	justify-content: center;
+	background: white;
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+	padding: 1em 2em;
+	margin: 1em 0;
+	font-size: 1.1em;
+}
+
+#health-bar-container {
+	width: 90vw;
+	max-width: 400px;
+	height: 30px;
+	background: #eee;
+	border-radius: 15px;
+	margin: 0.5em auto 1em auto;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+#health-bar {
+	height: 100%;
+	width: 100%;
+	background: linear-gradient(90deg, var(--cw-blue), var(--cw-yellow));
+	border-radius: 15px;
+	transition: width 0.3s;
+}
+
+#actions {
+	display: flex;
+	gap: 1em;
+	justify-content: center;
+	margin-bottom: 1em;
+}
+
+button {
+	background: var(--cw-yellow);
+	color: var(--cw-black);
+	border: none;
+	border-radius: 8px;
+	padding: 0.7em 1.2em;
+	font-size: 1em;
+	cursor: pointer;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+	transition: background 0.2s, color 0.2s;
+}
+
+button:active {
+	background: var(--cw-blue);
+	color: white;
+}
+
+#feedback {
+	min-height: 2em;
+	text-align: center;
+	font-size: 1.1em;
+	margin-bottom: 1em;
+	color: var(--cw-blue);
+}
+
+#reset {
+	margin: 1em auto;
+	display: block;
+	background: var(--cw-black);
+	color: var(--cw-yellow);
+}
+
+#confetti {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	pointer-events: none;
+	z-index: 100;
+}
+
+@media (max-width: 600px) {
+	#stats {
+		flex-direction: column;
+		gap: 0.5em;
+		padding: 1em;
+	}
+	#health-bar-container {
+		width: 95vw;
+		max-width: 95vw;
+	}
+	#actions {
+		flex-direction: column;
+		gap: 0.7em;
+	}
+}

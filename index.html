@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity Water Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Game Title and Welcome Message -->
+    <header>
+        <h1>Charity Water Simulator</h1>
+        <p id="welcome">Welcome! Help your community thrive by making smart decisions. Survive 10 days to win!</p>
+    </header>
+    <!-- Logo moved to bottom right -->
+    <div id="logo"></div>
+
+    <!-- Game Stats -->
+    <section id="stats">
+        <div>Budget: $<span id="budget">100</span></div>
+        <div>Health: <span id="health">100</span></div>
+        <div>Population: <span id="population">50</span></div>
+        <div>Day: <span id="day">1</span> / 10</div>
+    </section>
+
+    <!-- Health Bar (Score) -->
+    <div id="health-bar-container">
+        <div id="health-bar"></div>
+    </div>
+
+    <!-- Action Buttons -->
+    <section id="actions">
+        <button id="build-well">Build Well (-$30)</button>
+        <button id="install-filter">Install Filter (-$20)</button>
+        <button id="educate-community">Educate Community</button>
+    </section>
+
+    <!-- Feedback Area -->
+    <div id="feedback">Make your first decision!</div>
+
+    <!-- Reset Button -->
+    <button id="reset">Reset Game</button>
+
+    <!-- Confetti Effect Container -->
+    <div id="confetti"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
