@@ -16,6 +16,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	justify-content: flex-start;
 }
 
 header {
@@ -50,12 +51,15 @@ h1 {
 	display: flex;
 	gap: 2em;
 	justify-content: center;
+	align-items: center;
 	background: white;
 	border-radius: 10px;
 	box-shadow: 0 2px 8px rgba(0,0,0,0.07);
 	padding: 1em 2em;
-	margin: 1em 0;
+	margin: 1em auto;
 	font-size: 1.1em;
+	width: fit-content;
+	max-width: 90vw;
 }
 
 #health-bar-container {
@@ -80,7 +84,9 @@ h1 {
 	display: flex;
 	gap: 1em;
 	justify-content: center;
-	margin-bottom: 1em;
+	align-items: center;
+	margin: 0 auto 1em auto;
+	width: fit-content;
 }
 
 button {
@@ -104,15 +110,246 @@ button:active {
 	min-height: 2em;
 	text-align: center;
 	font-size: 1.1em;
-	margin-bottom: 1em;
+	margin: 0 auto 1em auto;
+	padding: 0 1em;
 	color: var(--cw-blue);
+	max-width: 90vw;
 }
 
 #reset {
-	margin: 1em auto;
+	margin: 0;
 	display: block;
 	background: var(--cw-black);
 	color: var(--cw-yellow);
+	transition: background 0.2s, color 0.2s;
+}
+
+#reset:hover {
+	background: var(--cw-yellow);
+	color: var(--cw-black);
+}
+
+/* Game Controls Container */
+#game-controls {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1em;
+	margin: 1em auto 1.5em auto;
+	width: fit-content;
+}
+
+/* Audio Controls */
+#audio-controls {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	background: white;
+	padding: 0.8em 1.5em;
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+#mute-toggle {
+	background: var(--cw-blue);
+	color: white;
+	font-size: 1.2em;
+	padding: 0.5em 0.8em;
+	min-width: 50px;
+	border-radius: 8px;
+}
+
+#mute-toggle:hover {
+	background: var(--cw-yellow);
+	transform: scale(1.05);
+}
+
+#mute-toggle.muted {
+	background: var(--cw-black);
+	opacity: 0.6;
+}
+
+#volume-control {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+}
+
+#volume-control label {
+	font-weight: bold;
+	color: var(--cw-black);
+	font-size: 0.95em;
+}
+
+#volume-slider {
+	width: 120px;
+	height: 6px;
+	border-radius: 3px;
+	background: #ddd;
+	outline: none;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+#volume-slider::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--cw-blue);
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+#volume-slider::-webkit-slider-thumb:hover {
+	background: var(--cw-yellow);
+}
+
+#volume-slider::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--cw-blue);
+	cursor: pointer;
+	border: none;
+	transition: background 0.2s;
+}
+
+#volume-slider::-moz-range-thumb:hover {
+	background: var(--cw-yellow);
+}
+
+#volume-value {
+	font-size: 0.9em;
+	color: var(--cw-blue);
+	font-weight: bold;
+	min-width: 40px;
+}
+
+/* Difficulty Selection Modal */
+#difficulty-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(0, 0, 0, 0.8);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 200;
+}
+
+#difficulty-modal.hidden {
+	display: none;
+}
+
+#difficulty-content {
+	background: white;
+	padding: 2em;
+	border-radius: 15px;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+	text-align: center;
+	max-width: 90vw;
+}
+
+#difficulty-content h2 {
+	margin: 0 0 0.5em 0;
+	color: var(--cw-black);
+	font-size: 2em;
+}
+
+#difficulty-content > p {
+	margin: 0 0 1.5em 0;
+	font-size: 1.2em;
+	color: var(--cw-black);
+}
+
+#difficulty-buttons {
+	display: flex;
+	gap: 1em;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.difficulty-btn {
+	background: var(--cw-yellow);
+	color: var(--cw-black);
+	border: none;
+	border-radius: 10px;
+	padding: 1.5em 1em;
+	font-size: 1em;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	transition: all 0.3s;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	min-width: 150px;
+}
+
+.difficulty-btn:hover {
+	background: var(--cw-blue);
+	color: white;
+	transform: translateY(-5px);
+	box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.difficulty-btn strong {
+	font-size: 1.3em;
+}
+
+.difficulty-btn span {
+	font-size: 0.9em;
+	opacity: 0.9;
+}
+
+/* Footer with charity: water links */
+#charity-links {
+	text-align: center;
+	margin: auto auto 0 auto;
+	padding: 1.5em 1em;
+	background: var(--cw-black);
+	width: 100%;
+	border-top: 3px solid var(--cw-yellow);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+}
+
+#charity-links p {
+	margin: 0 0 0.8em 0;
+	font-weight: bold;
+	color: var(--cw-yellow);
+	font-size: 1.1em;
+}
+
+#charity-links > div {
+	display: flex;
+	gap: 1em;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+#charity-links a {
+	display: inline-block;
+	margin: 0.5em;
+	padding: 0.6em 1.5em;
+	background: var(--cw-blue);
+	color: white;
+	text-decoration: none;
+	border-radius: 8px;
+	font-weight: bold;
+	transition: background 0.2s;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+#charity-links a:hover {
+	background: var(--cw-yellow);
+	color: var(--cw-black);
 }
 
 #confetti {
@@ -125,11 +362,169 @@ button:active {
 	z-index: 100;
 }
 
+/* Water Drops Container */
+#water-drops {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	pointer-events: none;
+	z-index: 50;
+}
+
+/* Individual water drop */
+.water-drop {
+	position: absolute;
+	width: 20px;
+	height: 28px;
+	background: var(--cw-blue);
+	border-radius: 50% 50% 50% 0;
+	transform: rotate(45deg);
+	opacity: 0.8;
+	cursor: pointer;
+	pointer-events: auto;
+	transition: transform 0.1s;
+	animation: fall linear forwards;
+	box-shadow: inset -2px -2px 4px rgba(255, 255, 255, 0.5),
+				2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.water-drop:hover {
+	transform: rotate(45deg) scale(1.2);
+	opacity: 1;
+}
+
+/* Falling animation */
+@keyframes fall {
+	to {
+		top: 100vh;
+	}
+}
+
+/* Splash effect when clicked */
+.splash {
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: radial-gradient(circle, var(--cw-blue) 0%, transparent 70%);
+	pointer-events: none;
+	animation: splash 0.6s ease-out forwards;
+}
+
+@keyframes splash {
+	0% {
+		transform: scale(0);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(3);
+		opacity: 0;
+	}
+}
+
+/* Responsive design for larger screens */
+@media (min-width: 768px) {
+	/* Make stats bigger and more spaced */
+	#stats {
+		gap: 3em;
+		padding: 1.5em 3em;
+		font-size: 1.3em;
+		max-width: 700px;
+	}
+	
+	/* Make health bar bigger */
+	#health-bar-container {
+		max-width: 600px;
+		height: 40px;
+	}
+	
+	/* Make buttons bigger */
+	button {
+		padding: 1em 2em;
+		font-size: 1.2em;
+	}
+	
+	/* Make action buttons section wider with more spacing */
+	#actions {
+		gap: 1.5em;
+		max-width: 800px;
+		margin: 0 auto 1em auto;
+	}
+	
+	/* Make feedback text bigger */
+	#feedback {
+		font-size: 1.3em;
+		margin: 0 auto 1.5em auto;
+	}
+	
+	/* Make audio controls bigger */
+	#audio-controls {
+		padding: 1em 2em;
+	}
+	
+	#volume-slider {
+		width: 150px;
+	}
+	
+	/* Make charity links section bigger */
+	#charity-links p {
+		font-size: 1.2em;
+	}
+	
+	#charity-links a {
+		padding: 0.8em 2em;
+		font-size: 1.1em;
+	}
+}
+
+/* Additional scaling for very large screens */
+@media (min-width: 1200px) {
+	#stats {
+		gap: 4em;
+		padding: 2em 4em;
+		font-size: 1.4em;
+		max-width: 900px;
+	}
+	
+	#health-bar-container {
+		max-width: 700px;
+		height: 45px;
+	}
+	
+	button {
+		padding: 1.2em 2.5em;
+		font-size: 1.3em;
+	}
+	
+	#actions {
+		gap: 2em;
+		max-width: 1000px;
+		margin: 0 auto 1em auto;
+	}
+	
+	#feedback {
+		font-size: 1.4em;
+		margin: 0 auto 1.5em auto;
+	}
+	
+	#volume-slider {
+		width: 180px;
+	}
+	
+	#charity-links a {
+		padding: 1em 2.5em;
+		font-size: 1.2em;
+	}
+}
+
 @media (max-width: 600px) {
 	#stats {
 		flex-direction: column;
 		gap: 0.5em;
 		padding: 1em;
+		margin: 1em auto;
 	}
 	#health-bar-container {
 		width: 95vw;
@@ -138,5 +533,29 @@ button:active {
 	#actions {
 		flex-direction: column;
 		gap: 0.7em;
+		margin: 0 auto 1em auto;
+		width: 90%;
+		max-width: 300px;
+	}
+	#actions button {
+		width: 100%;
+	}
+	#difficulty-buttons {
+		flex-direction: column;
+	}
+	.difficulty-btn {
+		width: 100%;
+	}
+	#audio-controls {
+		flex-direction: column;
+		gap: 0.8em;
+		padding: 1em;
+	}
+	#volume-control {
+		flex-direction: column;
+		gap: 0.3em;
+	}
+	#volume-slider {
+		width: 200px;
 	}
 }

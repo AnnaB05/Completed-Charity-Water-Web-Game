@@ -38,12 +38,66 @@
     <!-- Feedback Area -->
     <div id="feedback">Make your first decision!</div>
 
-    <!-- Reset Button -->
-    <button id="reset">Reset Game</button>
+    <!-- Game Controls -->
+    <div id="game-controls">
+        <button id="reset">Reset Game</button>
+        <div id="audio-controls">
+            <button id="mute-toggle" aria-label="Toggle sound">🔊</button>
+            <div id="volume-control">
+                <label for="volume-slider">Volume:</label>
+                <input type="range" id="volume-slider" min="0" max="100" value="35" aria-label="Volume control">
+                <span id="volume-value">35%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with charity: water links -->
+    <footer id="charity-links">
+        <p>Learn more about charity: water:</p>
+        <div>
+            <a href="https://www.charitywater.org/about" target="_blank">About Us</a>
+            <a href="https://www.charitywater.org/donate" target="_blank">Donate</a>
+        </div>
+    </footer>
+
+    <!-- Difficulty Selection Modal -->
+    <div id="difficulty-modal">
+        <div id="difficulty-content">
+            <h2>Select Difficulty</h2>
+            <p>Choose your challenge level:</p>
+            <div id="difficulty-buttons">
+                <button class="difficulty-btn" data-difficulty="easy">
+                    <strong>Easy</strong>
+                    <span>10 days | $300 budget</span>
+                    <span>Slower health drain</span>
+                </button>
+                <button class="difficulty-btn" data-difficulty="normal">
+                    <strong>Normal</strong>
+                    <span>15 days | $200 budget</span>
+                    <span>Moderate challenge</span>
+                </button>
+                <button class="difficulty-btn" data-difficulty="hard">
+                    <strong>Hard</strong>
+                    <span>20 days | $100 budget</span>
+                    <span>Intense challenge</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Confetti Effect Container -->
     <div id="confetti"></div>
 
-    <script src="script.js"></script>
+    <!-- Water Drops Container -->
+    <div id="water-drops"></div>
+
+        <!-- Audio elements for sound effects -->
+        <!-- Place the matching .mp3 files in the /audio folder -->
+        <audio id="snd-drop" src="audio/water-drops-26638 (1).mp3" preload="auto"></audio>
+        <audio id="snd-cheer" src="audio/crowd-cheering-sound-effect-258730-[AudioTrimmer.com].mp3" preload="auto"></audio>
+        <audio id="snd-construct" src="audio/lego-building-classic-208....mp3" preload="auto"></audio>
+        <audio id="snd-flow" src="audio/running-stream-water-sound-239612-[AudioTrimmer.com].mp3" preload="auto"></audio>
+
+        <script src="script.js"></script>
 </body>
 </html>
